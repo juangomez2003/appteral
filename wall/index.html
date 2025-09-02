@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" type="image/x-icon" href="appterlogo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    header img {
+      height: 100px;
+    
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #000;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="%23111" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+      color: #888;
+      font-weight: 400;
+      max-width: 600px;
+    }
+
+    section {
+      padding: 8rem 3rem;
+      background: #000;
+      position: relative;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    section:nth-child(even) {
+      background: #0a0a0a;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 3rem 2.5rem;
+      border-radius: 0;
+      text-align: left;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .service-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .service-card p {
+      color: #888;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      opacity: 0.7;
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.5rem;
+      padding: 2rem 1rem;
+      scroll-snap-type: x mandatory;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 2px;
+    }
+
+    .carousel::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 1px;
+    }
+
+    .tech-card {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 2rem;
+      min-width: 180px;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      border-radius: 0;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: #fff;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .tech-card:hover::after {
+      width: 80%;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tech-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .tech-card p {
+      font-size: 0.85rem;
+      color: #666;
+      font-weight: 300;
+    }
+
+    .tech-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+      opacity: 0.8;
+    }
+
+    .soluciones {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 4rem 3rem;
+      border-radius: 0;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .soluciones::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    }
+
+    .soluciones h3 {
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .soluciones p {
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      color: #888;
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 2rem;
+      border-radius: 0;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .feature:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .feature h4 {
+      color: #fff;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: #666;
+      font-weight: 300;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .contact-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .contact-button:hover {
+      transform: scale(1.05) rotate(5deg);
+      box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .contact-menu {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background: rgba(0, 0, 0, 0.95);
+      color: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 999;
+      min-width: 180px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    .contact-menu a, .contact-menu button {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 400;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+
+    .contact-menu a:hover, .contact-menu button:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .chatbot {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: rgba(0, 0, 0, 0.95);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      display: none;
+      width: 320px;
+      z-index: 1000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    .chatbot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chatbot-header h4 {
+      color: #fff;
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .close-chat {
+      background: none;
+      border: none;
+      color: #888;
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    .close-chat:hover {
+      color: #fff;
+    }
+
+    .chatbot p {
+      color: #ccc;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .chat-options {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .chat-options li {
+      margin-bottom: 0.5rem;
+    }
+
+    .chat-options a {
+      text-decoration: none;
+      color: #fff;
+      padding: 0.75rem 1rem;
+      display: block;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-weight: 300;
+    }
+
+    .chat-options a:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+      
+      .hero-logo {
+        height: 45px;
+        margin-bottom: 1.5rem;
+      }
+      
+      header {
+        padding: 1rem 1.5rem;
+      }
+      
+      section {
+        padding: 4rem 1.5rem;
+      }
+      
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .service-card {
+        padding: 2rem 1.5rem;
+      }
+      
+      .chatbot {
+        width: 280px;
+        left: 15px;
+        bottom: 15px;
+        padding: 1.5rem;
+      }
+      
+      .contact-button {
+        bottom: 15px;
+        right: 15px;
+        width: 56px;
+        height: 56px;
+      }
+      
+      .soluciones {
+        padding: 3rem 2rem;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      h2 {
+        font-size: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="appterlogo.png" alt="Appteral Dev Logo" />
+  </header>
+
+  <main class="hero">
+    <h1 class="fade-in">Bienvenido a Appteral Dev</h1>
+    <p class="fade-in">Transformamos tus ideas en experiencias digitales extraordinarias</p>
+  </main>
+
+  <section class="fade-in">
+    <h2>Nuestros Servicios</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🌐</span>
+        <h3>Desarrollo Web</h3>
+        <p>Sitios web modernos, responsivos y optimizados para SEO que impulsan tu presencia digital.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📱</span>
+        <h3>Apps Móviles</h3>
+        <p>Aplicaciones nativas y multiplataforma que conectan con tus usuarios en cualquier dispositivo.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤖</span>
+        <h3>Inteligencia Artificial</h3>
+        <p>Soluciones inteligentes que automatizan procesos y mejoran la experiencia del usuario.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">☁️</span>
+        <h3>Cloud Computing</h3>
+        <p>Infraestructura escalable y segura en la nube para tu negocio digital.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎨</span>
+        <h3>UI/UX Design</h3>
+        <p>Diseños centrados en el usuario que combinan estética y funcionalidad perfectamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade-in">
+    <h2>Tecnologías que Dominamos</h2>
+    <div class="carousel">
+      <div class="tech-card">
+        <span class="tech-icon">🌐</span>
+        <h4>HTML5</h4>
+        <p>Estructura moderna</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🎨</span>
+        <h4>CSS3</h4>
+        <p>Estilos avanzados</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">⚡</span>
+        <h4>JavaScript</h4>
+        <p>Interactividad dinámica</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">⚛️</span>
+        <h4>React</h4>
+        <p>Interfaces modernas</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🟢</span>
+        <h4>Node.js</h4>
+        <p>Backend potente</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🐍</span>
+        <h4>Python</h4>
+        <p>IA y Data Science</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🐘</span>
+        <h4>PHP</h4>
+        <p>Desarrollo web</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">💾</span>
+        <h4>MongoDB</h4>
+        <p>Base de datos NoSQL</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🔥</span>
+        <h4>Firebase</h4>
+        <p>Backend as a Service</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade-in">
+    <h2>Soluciones a Medida</h2>
+    <div class="soluciones">
+      <h3>Tu Visión, Nuestra Experiencia</h3>
+      <p>Entendemos que cada cliente es único y cada proyecto tiene sus propios desafíos. Por eso, diseñamos soluciones digitales completamente personalizadas que se adaptan perfectamente a tus necesidades específicas, asegurando funcionalidad excepcional, rendimiento optimizado y diseño impecable.</p>
+      
+      <div class="features-grid">
+        <div class="feature">
+          <h4>Análisis Profundo</h4>
+          <p>Estudiamos tu negocio y objetivos para crear la solución perfecta.</p>
+        </div>
+        <div class="feature">
+          <h4>Diseño Personalizado</h4>
+          <p>Cada elemento visual refleja tu marca y conecta con tu audiencia.</p>
+        </div>
+        <div class="feature">
+          <h4>Desarrollo Ágil</h4>
+          <p>Metodologías eficientes que garantizan entregas puntuales y calidad.</p>
+        </div>
+        <div class="feature">
+          <h4>Soporte Continuo</h4>
+          <p>Te acompañamos después del lanzamiento con mantenimiento y actualizaciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Botón flotante -->
+<button id="chatToggleBtn" class="contact-button" type="button" aria-controls="chatBot" aria-expanded="false" aria-label="Abrir chat">🤖</button>
+
+<!-- Chatbot -->
+<div class="chatbot" id="chatBot" role="dialog" aria-modal="true" aria-label="Asistente virtual">
+  <div class="chatbot-header">
+    <h4>💻 Asistente Virtual</h4>
+    <button id="closeChat" class="close-chat" type="button" aria-label="Cerrar">×</button>
+  </div>
+
+  <div class="chatbot-body">
+    <p><strong>👋 ¡Hola! Soy tu asistente virtual de Appteral.</strong></p>
+    <p>Elige cómo prefieres continuar:</p>
+
+    <!-- Contacto -->
+    <div class="chat-section">
+      <h5>📞 Contacto directo</h5>
+      <ul class="chat-options">
+        <li><a href="https://wa.me/573025316455" target="_blank" rel="noopener">📱 WhatsApp</a></li>
+        <li><a href="mailto:appteraldev@gmail.com">📧 Gmail</a></li>
+        <li><a href="mailto:appteraldev@outlook.com">📬 Outlook</a></li>
+      </ul>
+    </div>
+
+    <!-- FAQ -->
+    <div class="chat-section">
+      <button id="faqToggleBtn" class="faq-toggle" type="button" aria-controls="faqSection" aria-expanded="false">❓ Ver Preguntas Frecuentes</button>
+      <div class="faq-section" id="faqSection">
+        <ul class="faq-list">
+          <li><strong>¿En qué horarios atienden?</strong><br>Lunes a sábado, 8:00 a. m. – 6:00 p. m.</li>
+          <li><strong>¿Qué servicios ofrecen?</strong><br>Desarrollo web, asesoría en software y soporte técnico.</li>
+          <li><strong>¿Hacen proyectos personalizados?</strong><br>Sí, diseñamos soluciones a la medida.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="chat-section">
+      <h5>📝 Déjanos tus datos</h5>
+      <form id="contactForm" class="contact-form">
+        <input type="text" id="name" placeholder="Tu nombre" required>
+        <input type="email" id="email" placeholder="Tu correo" required>
+        <textarea id="message" placeholder="Cuéntanos brevemente tu necesidad..." required></textarea>
+        <button type="submit">📩 Enviar a WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const chat = document.getElementById('chatBot');
+  const toggleBtn = document.getElementById('chatToggleBtn');
+  const closeBtn = document.getElementById('closeChat');
+  const faqToggleBtn = document.getElementById('faqToggleBtn');
+  const faq = document.getElementById('faqSection');
+  const form = document.getElementById('contactForm');
+
+  function toggleChat() {
+    chat.classList.toggle('show');
+    toggleBtn.setAttribute('aria-expanded', chat.classList.contains('show'));
+  }
+
+  function toggleFAQ() {
+    faq.classList.toggle('open');
+    faqToggleBtn.setAttribute('aria-expanded', faq.classList.contains('open'));
+    faqToggleBtn.textContent = faq.classList.contains('open') ? '❓ Ocultar Preguntas Frecuentes' : '❓ Ver Preguntas Frecuentes';
+  }
+
+  toggleBtn.addEventListener('click', toggleChat);
+  closeBtn.addEventListener('click', toggleChat);
+  faqToggleBtn.addEventListener('click', toggleFAQ);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = (document.getElementById('name').value || '').trim();
+    const email = (document.getElementById('email').value || '').trim();
+    const message = (document.getElementById('message').value || '').trim();
+
+    const phone = '573025316455'; // Tu número
+    const text = [
+      '👋 Hola, mi nombre es ' + name + '.',
+      '📧 Correo: ' + email,
+      '',
+      '📝 Mensaje:',
+      message
+    ].join('\n');
+
+    const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+
+<style>
+:root {
+  --bg: #0d0d0d;
+  --panel: #111;
+  --panel-2: #1a1a1a;
+  --text: #fff;
+  --muted: #c8d9ff;
+  --brand: #0078ff;
+  --brand-2: #005fcc;
+  --border: #2a2a2a;
+}
+
+/* Botón flotante */
+.contact-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10001;
+  background: var(--brand);
+  color: var(--text);
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: transform .25s ease, background .25s ease;
+}
+.contact-button:hover { transform: scale(1.06); background: var(--brand-2); }
+
+/* Caja del chatbot (modo oscuro + animable) */
+.chatbot {
+  position: fixed;
+  bottom: 80px; /* Se despliega encima del botón */
+  right: 20px;
+  z-index: 10000;
+  width: 340px;
+  max-height: 540px;
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* Estado oculto */
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.chatbot.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Header */
+.chatbot-header {
+  background: var(--brand);
+  color: var(--text);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.close-chat {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.close-chat:hover { background: rgba(255,255,255,0.12); }
+
+/* Body */
+.chatbot-body {
+  padding: 12px 14px;
+  font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow-y: auto;
+  background: var(--panel-2);
+}
+
+/* Secciones */
+.chat-section { margin-top: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+.chat-section h5 { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+
+/* Listas */
+.chat-options, .faq-list { padding-left: 16px; margin: 0; }
+.chat-options li, .faq-list li { margin: 6px 0; }
+.chat-options a { color: #79a9ff; text-decoration: none; }
+.chat-options a:hover { text-decoration: underline; }
+
+/* FAQ acordeón */
+.faq-toggle {
+  width: 100%;
+  text-align: left;
+  background: var(--brand);
+  color: var(--text);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.faq-toggle:hover { background: var(--brand-2); }
+
+.faq-section {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s ease;
+}
+.faq-section.open { max-height: 320px; margin-top: 8px; }
+
+/* Formulario */
+.contact-form { display: flex; flex-direction: column; gap: 10px; }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #1e1e1e;
+  color: var(--text);
+}
+.contact-form textarea { resize: vertical; min-height: 90px; }
+
+.contact-form button {
+  background: var(--brand);
+  color: var(--text);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .25s ease, transform .2s ease;
+}
+.contact-form button:hover { background: var(--brand-2); transform: translateY(-1px); }
+
+body { background: var(--bg); color: var(--text); }
+</style>
+
+
+  <script>
+    function toggleContact() {
+      const menu = document.getElementById('contactMenu');
+      menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function toggleChat() {
+      const chat = document.getElementById('chatBot');
+      const isVisible = chat.style.display === 'block';
+      chat.style.display = isVisible ? 'none' : 'block';
+      
+      // Cerrar el menú de contacto si está abierto
+      if (!isVisible) {
+        document.getElementById('contactMenu').style.display = 'none';
+      }
+    }
+
+    // Cerrar menús al hacer clic fuera
+    document.addEventListener('click', function(event) {
+      const contactMenu = document.getElementById('contactMenu');
+      const contactButton = document.querySelector('.contact-button');
+      const chatBot = document.getElementById('chatBot');
+      
+      if (!contactMenu.contains(event.target) && !contactButton.contains(event.target)) {
+        contactMenu.style.display = 'none';
+      }
+      
+      if (!chatBot.contains(event.target) && !contactButton.contains(event.target)) {
+        // Solo cerrar si no se hizo clic en el botón del chatbot en el menú
+        if (!event.target.textContent?.includes('ChatBot')) {
+          chatBot.style.display = 'none';
+        }
+      }
+    });
+
+    // Animaciones de scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+    // Efecto parallax suave en el hero
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+  </script>
+
+</body>
+</html>
